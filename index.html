@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan 360 | Loan Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-3">
+  <a class="navbar-brand fw-bold" href="#">Loan 360</a>
+  <span class="navbar-text text-white ms-auto">Simple Loan Management Prototype</span>
+</nav>
+<main class="container py-4">
+  <section class="hero p-4 rounded-4 mb-4">
+    <h1 class="fw-bold">Manage your loans with confidence.</h1>
+    <p class="mb-0">Apply, estimate your EMI and track your loan in one place.</p>
+  </section>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card shadow-sm p-3">
+        <h2 class="h4">Loan application</h2>
+        <form id="loanForm">
+          <label class="form-label" for="customer">Full name</label>
+          <input class="form-control mb-3" id="customer" required placeholder="Enter your name">
+          <label class="form-label" for="amount">Loan amount (₹)</label>
+          <input class="form-control mb-3" id="amount" type="number" min="1000" value="100000" required>
+          <label class="form-label" for="rate">Annual interest rate (%)</label>
+          <input class="form-control mb-3" id="rate" type="number" min="0" step="0.1" value="10" required>
+          <label class="form-label" for="months">Loan period (months)</label>
+          <input class="form-control mb-3" id="months" type="number" min="1" max="360" value="24" required>
+          <button class="btn btn-primary" type="submit">Submit application</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card shadow-sm p-3 mb-3">
+        <h2 class="h4">EMI estimate</h2>
+        <p class="display-6 fw-bold text-primary" id="emi">₹0</p>
+        <p class="text-secondary mb-1" id="summary">Enter loan details to calculate.</p>
+        <button class="btn btn-outline-primary btn-sm" id="calculate" type="button">Calculate EMI</button>
+      </div>
+      <div class="card shadow-sm p-3">
+        <h2 class="h5">Application status</h2>
+        <p id="status" class="mb-0">No application submitted yet.</p>
+      </div>
+    </div>
+  </div>
+  <section class="card shadow-sm p-3 mt-4">
+    <h2 class="h5">How it works</h2>
+    <ol class="mb-0"><li>Enter your details and loan requirements.</li><li>Check the estimated monthly EMI.</li><li>Submit a demo application.</li><li>An administrator would review it in a full version.</li></ol>
+  </section>
+  <p class="small text-secondary mt-4">Educational prototype only. This demo does not approve loans, collect payments or connect to a bank.</p>
+</main>
+<script src="script.js"></script>
+</body></html>
